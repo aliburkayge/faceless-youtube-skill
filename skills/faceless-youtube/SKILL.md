@@ -10,17 +10,18 @@ Bu skill, ayda onlarca uzun video çıkaran gerçek bir yüzsüz kanal ağının
 ## Nasıl çalışırsın
 
 1. Kullanıcının hangi adımda olduğunu anla. Belirsizse sor: "Kanal mı açıyoruz, yoksa var olan kanala video mu yapıyoruz?"
-2. İlgili adımın dosyasını `references/` altından oku ve oradaki sırayı uygula.
-3. Veri gereken her yerde `scripts/` altındaki betikleri çalıştır. Tahmin yürütme; ölç.
-4. Her adımın sonunda kapı kontrolünü kullanıcıya tablo olarak göster: geçti / kaldı / neden.
-5. Alınan kararları ve dersleri kanalın **kanal kartına** yaz (`templates/kanal_karti.md`). Sonraki her iş önce bu kartı okur.
+2. **Niş kullanıcıdan istenmez.** Kullanıcı yalnız dil/pazar söyler (söylemezse sor). Nişi 2. adımdaki keşif akışıyla sen bulur, ölçer ve önerirsin. Kullanıcı kendisi bir niş getirirse onu da aynı akışla ölçersin.
+3. İlgili adımın dosyasını `references/` altından oku ve oradaki sırayı uygula.
+4. Veri gereken her yerde `scripts/` altındaki betikleri çalıştır. Tahmin yürütme; ölç.
+5. Her adımın sonunda kapı kontrolünü kullanıcıya tablo olarak göster: geçti / kaldı / neden.
+6. Alınan kararları ve dersleri kanalın **kanal kartına** yaz (`templates/kanal_karti.md`). Sonraki her iş önce bu kartı okur.
 
 ## Adımlar
 
 | # | Adım | Dosya | Kapı |
 |---|---|---|---|
 | 1 | Pazar | `references/01-pazar.md` | Hedef ülke ve dil seçildi, TV'nin domine ettiği konu değil |
-| 2 | Nişi bul ve ölç | `references/02-nis.md` | Medyan, 100K+ sayısı ve bağımsız kanal payı eşiği geçti |
+| 2 | Nişi bul ve ölç | `references/02-nis.md` | Niş Claude tarafından keşif tablosuyla seçildi; medyan, 100K+ ve küçük kanal payı eşiği geçti |
 | 3 | Rakibi sök | `references/03-rakip.md` | En az 5 outlier video transkript + kare sayfasıyla analiz edildi |
 | 4 | Konu seçimi | `references/04-konu.md` | Puan + 3 kapı (rakip 60 gün, kendi kanca tekrarı, malzeme) |
 | 5 | Script | `references/05-script.md` | %70 izlenme çerçevesi, her rakam kaynaklı, kelime sayısı hedefte |
@@ -36,6 +37,7 @@ Hepsi Python 3.10+, yalnız standart kütüphane + gerekiyorsa Pillow. YouTube b
 
 | Betik | Ne yapar |
 |---|---|
+| `scripts/nis_kesfet.py --terimler t.txt --dil xx` | Claude'un ürettiği 25–40 aday terimi tarar, nişleri talep + yeni gelen kazanabiliyor mu ölçüsüyle puanlar |
 | `scripts/nis_olc.py "<arama>"` | Son 12 ayın uzun videoları: medyan, 100K+ sayısı, en güçlü kanallar |
 | `scripts/yeni_kanallar.py "<arama>" ...` | Yakın zamanda açılıp az videoyla yüksek ortalamaya ulaşan kanallar |
 | `scripts/kanal_kat.py @kanal` | Kanalın son uzun videoları + "kat" (izlenme ÷ kanal medyanı) |

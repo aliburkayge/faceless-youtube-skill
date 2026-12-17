@@ -4,7 +4,7 @@
 
 <p align="center">
   <b>Yüzsüz (faceless) uzun YouTube kanalını sıfırdan açmanın ve her videoyu üretmenin protokolü.</b><br>
-  Claude Code'a "kanal açmak istiyorum" dediğin anda devreye girer; nişi ölçer, rakibi söker, script'i, sesi, kurguyu ve denetimi adım adım yürütür.
+  Claude Code'a "kanal açmak istiyorum" dediğin anda devreye girer; nişi kendisi araştırıp seçer, rakibi söker, script'i, sesi, kurguyu ve denetimi adım adım yürütür.
 </p>
 
 <p align="center">
@@ -20,6 +20,7 @@
 
 Bu skill, ayda onlarca uzun video çıkaran gerçek bir yüzsüz kanal ağının çalışma protokolüdür. İçinde "şunu dene" tarzı tavsiye yok; her adımın bir **kapısı** var. Kapıdan geçmeyen iş bir sonraki adıma geçmez.
 
+- **Nişi Claude bulur.** Sen yalnız dili söylersin; Claude onlarca aday nişi tarar, ölçer ve gerekçesiyle önerir.
 - **Tahmin değil ölçüm.** Niş, konu ve kapak kararları YouTube Data API'den çekilen veriyle verilir.
 - **Rakip = kanıt, kalıp değil.** Rakip video yalnızca "bu konu izleniyor" kanıtıdır. Metin, bölüm sırası, cümleler kopyalanmaz.
 - **Dil bilmeden denetim.** Bitmiş videonun sesi yazıya dökülür ve script'le kelime kelime karşılaştırılır.
@@ -51,8 +52,8 @@ setx YOUTUBE_API_KEY "anahtarın"
 Claude Code'a doğal dille yaz; skill hangi adımda olduğunu anlar:
 
 ```text
-> [şu dilde] yüzsüz bir kanal açmak istiyorum, [şu nişi] ölç.
-> [şu nişte] son 90 günde açılıp patlayan kanalları bul.
+> [şu dilde] yüzsüz bir kanal açmak istiyorum. Nişi sen bul.
+> Önerdiğin ilk nişi derinleştir: son 12 ay, yeni kanallar, TV payı.
 > [şu videoyu] sök: transkript, kare sayfası, yorumlar ve neden tuttuğu.
 > Kanal kartımı oku ve [şu konu] için [X] dakikalık script iskeleti çıkar.
 > [şu videoyu] denetle: script ile ses aynı mı, kare sayfasında sorun var mı?
@@ -72,7 +73,7 @@ flowchart LR
 | # | Adım | Kapı |
 |---|---|---|
 | 01 | **Pazar** | Hedef ülke/dil seçildi, TV'nin domine ettiği konu değil |
-| 02 | **Niş** | Medyan, 100K+ video sayısı ve bağımsız kanal payı eşiği geçti |
+| 02 | **Niş** | Niş Claude tarafından 25–40 terimlik keşif taramasıyla seçildi, eşikler geçti |
 | 03 | **Rakip** | En az 5 outlier video transkript + kare sayfasıyla analiz edildi |
 | 04 | **Konu** | Puan + 3 kapı: rakip son 60 gün, kendi kanca tekrarı, malzeme |
 | 05 | **Script** | %70 izlenme çerçevesi, her rakam kaynaklı, kelime sayısı hedefte |
@@ -90,6 +91,7 @@ Yalnız standart kütüphane (+ kapak ve kare sayfası için Pillow). Hepsi `ski
 
 | Betik | Ne yapar | Kota |
 |---|---|---|
+| `nis_kesfet.py --terimler t.txt` | Claude'un ürettiği aday terimleri tarar; nişleri talep, küçük kanal payı ve yeni kanal sayısıyla puanlar | 100 / terim |
 | `nis_olc.py "<arama>"` | Son 12 ayın 20 dk+ videoları: medyan, 100K+ sayısı, en güçlü kanallar | ~200 |
 | `yeni_kanallar.py "<terim>" ...` | ≤ 90 günlük, 5+ uzun videoda ortalaması ≥ 3.500 olan kanallar + patlama skoru | 100 / terim |
 | `kanal_kat.py @kanal` | Son uzun videolar + **kat** (izlenme ÷ kanal medyanı) | düşük |
