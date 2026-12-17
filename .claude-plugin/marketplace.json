@@ -1,0 +1,11 @@
+{
+  "name": "burkay-skills",
+  "owner": { "name": "Burkay G." },
+  "plugins": [
+    {
+      "name": "faceless-youtube",
+      "source": "./",
+      "description": "Yüzsüz uzun YouTube kanalını sıfırdan açma ve her videoyu üretme protokolü."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "faceless-youtube",
+  "version": "1.0.0",
+  "description": "Yüzsüz uzun YouTube kanalını sıfırdan açma ve her videoyu üretme protokolü: niş ölçümü, rakip analizi, konu, script, ses, kodla kurgu, denetim, kapak.",
+  "author": { "name": "Burkay G." },
+  "repository": "https://github.com/aliburkayge/faceless-youtube-skill",
+  "license": "MIT",
+  "keywords": ["youtube", "faceless", "claude-code", "skill", "yuzsuz-youtube"]
+}
