@@ -1,6 +1,9 @@
 {
   "name": "burkay-skills",
-  "owner": { "name": "Burkay G." },
+  "description": "Burkay G. Claude Code skill'leri: yüzsüz YouTube kanalı protokolü.",
+  "owner": {
+    "name": "Burkay G."
+  },
   "plugins": [
     {
       "name": "faceless-youtube",
