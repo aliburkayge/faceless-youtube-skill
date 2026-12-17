@@ -1,5 +1,5 @@
 """Yakın zamanda açılıp az videoyla yüksek ortalamaya ulaşan kanalları bul.
-Kullanım: python yeni_kanallar.py "space documentary" "universe explained" --gun 30 --yas 90 --min-ort 3500
+Kullanım: python yeni_kanallar.py "<terim 1>" "<terim 2>" --gun 30 --yas 90 --min-ort 3500
 Kota: terim başına 100 birim."""
 import argparse, datetime as dt, sys, os
 sys.path.insert(0, os.path.dirname(__file__))

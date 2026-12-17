@@ -1,5 +1,5 @@
 """Nişi ölç: son N ayın uzun videolarında medyan, 100K+ sayısı, kanal dağılımı.
-Kullanım: python nis_olc.py "space documentary" --ay 12 --dil en
+Kullanım: python nis_olc.py "<arama terimi>" --ay 12 --dil <dil kodu>
 Kota: her sayfa arama 100 birim (varsayılan 2 sayfa = 200 birim)."""
 import argparse, datetime as dt, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
