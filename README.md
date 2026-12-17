@@ -28,7 +28,7 @@ Bu skill, ayda onlarca uzun video çıkaran gerçek bir yüzsüz kanal ağının
 
 ## Kurulum
 
-**Eklenti olarak (önerilen):** Claude Code içinde:
+**Eklenti olarak (önerilen):** Claude Code içinde iki komutu **ayrı ayrı** gönder, sonra yeni bir oturum aç:
 
 ```
 /plugin marketplace add aliburkayge/faceless-youtube-skill
