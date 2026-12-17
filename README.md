@@ -51,12 +51,12 @@ setx YOUTUBE_API_KEY "anahtarın"
 Claude Code'a doğal dille yaz; skill hangi adımda olduğunu anlar:
 
 ```text
-> Almanca yüzsüz bir kanal açmak istiyorum, tarih nişini ölç.
-> "space documentary" nişinde son 90 günde açılıp patlayan kanalları bul.
-> Bu videoyu sök: transkript, kare sayfası, yorumlar ve neden tuttuğu.
-> Kanal kartımı oku ve bu konu için 20 dakikalık script iskeleti çıkar.
-> Bitmiş videoyu denetle: script ile ses aynı mı, kare sayfasında sorun var mı?
-> Rakip 5 kanalın üst %20 ve alt %20 kapaklarını karşılaştır.
+> [şu dilde] yüzsüz bir kanal açmak istiyorum, [şu nişi] ölç.
+> [şu nişte] son 90 günde açılıp patlayan kanalları bul.
+> [şu videoyu] sök: transkript, kare sayfası, yorumlar ve neden tuttuğu.
+> Kanal kartımı oku ve [şu konu] için [X] dakikalık script iskeleti çıkar.
+> [şu videoyu] denetle: script ile ses aynı mı, kare sayfasında sorun var mı?
+> [şu kanalların] üst %20 ve alt %20 kapaklarını karşılaştır.
 ```
 
 ## 10 adım, 10 kapı
