@@ -1,0 +1,112 @@
+{
+ "stil": "siyaset",
+ "fps": 24,
+ "sahneler": [
+  {
+   "tur": "ses",
+   "sure": 6.5,
+   "dosya": "nixon_kayit.mp3",
+   "bas_sn": 6.6,
+   "foto": "nixon_teyp.jpg",
+   "bas": [
+    0.45,
+    0.5,
+    0.95
+   ],
+   "son": [
+    0.55,
+    0.5,
+    0.78
+   ],
+   "ust": "Gerçek kayıt · Oval Ofis, 23 Haziran 1972",
+   "satirlar": [
+    {
+     "t0": 0.2,
+     "kim": "BAŞKAN NIXON",
+     "yazi": "Bu dosyada daha ileri gitmeyin, nokta.",
+     "renk": "#e58a5c"
+    }
+   ]
+  },
+  {
+   "tur": "meclis",
+   "sure": 6,
+   "gruplar": [
+    {
+     "adet": 435,
+     "renk": "#8a8f98"
+    }
+   ],
+   "oylar": [
+    {
+     "t": 1.0,
+     "sure": 1.8,
+     "gruplar": [
+      {
+       "adet": 410,
+       "renk": "#2f6f8f"
+      },
+      {
+       "adet": 4,
+       "renk": "#d2683c"
+      }
+     ]
+    }
+   ],
+   "sayilar": [
+    {
+     "t0": 1.0,
+     "sure": 1.9,
+     "son": 410,
+     "yazi": "EVET",
+     "renk": "#4f9dc0"
+    },
+    {
+     "t0": 3.1,
+     "sure": 0.4,
+     "son": 4,
+     "yazi": "HAYIR",
+     "renk": "#d2683c"
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "en": 13,
+     "egim": 66,
+     "yon": -26
+    },
+    {
+     "t": 6,
+     "en": 31,
+     "egim": 48,
+     "yon": 6
+    }
+   ]
+  },
+  {
+   "tur": "foto",
+   "sure": 3.5,
+   "gecis": "savur",
+   "dosya": "nixon_ucus.jpg",
+   "bas": [
+    0.5,
+    0.45,
+    1.0
+   ],
+   "son": [
+    0.5,
+    0.42,
+    0.84
+   ],
+   "yazilar": [
+    {
+     "t0": 0.5,
+     "t1": 3.3,
+     "ust": "9 Ağustos 1974",
+     "alt": "İstifa eden tek ABD başkanı"
+    }
+   ]
+  }
+ ]
+}

@@ -4,7 +4,7 @@
 
 <p align="center">
   <b>Yüzsüz (faceless) uzun YouTube kanalını sıfırdan açmanın ve her videoyu üretmenin protokolü.</b><br>
-  Claude Code'a "kanal açmak istiyorum" dediğin anda devreye girer; nişi kendisi araştırıp seçer, rakibi söker, script'i, sesi, kurguyu ve denetimi adım adım yürütür.
+  Claude Code'a "kanal açmak istiyorum" dediğin anda devreye girer; nişi kendisi araştırıp seçer, rakibi söker, kurgu stilini sana gösterip seçtirir; script'i, sesi, kurguyu ve denetimi adım adım yürütür.
 </p>
 
 <p align="center">
@@ -24,6 +24,7 @@ Bu skill, ayda onlarca uzun video çıkaran gerçek bir yüzsüz kanal ağının
 - **Tahmin değil ölçüm.** Niş, konu ve kapak kararları YouTube Data API'den çekilen veriyle verilir.
 - **Rakip = kanıt, kalıp değil.** Rakip video yalnızca "bu konu izleniyor" kanıtıdır. Metin, bölüm sırası, cümleler kopyalanmaz.
 - **Dil bilmeden denetim.** Bitmiş videonun sesi yazıya dökülür ve script'le kelime kelime karşılaştırılır.
+- **Kurgu stilini sen seçersin.** On bir hazır stil kendi konunla çizilip önüne gelir. Hiçbiri uymazsa Claude nişinde en iyi tutan formatı bulur, kurgusunu ölçer ve senin videona uyarlar.
 - **AI görsel yok.** Gerçek arşiv, 3D ve kodla çizilmiş grafik; her görselin lisansı kayıtlı.
 
 ## Kurulum
@@ -60,6 +61,35 @@ Claude Code'a doğal dille yaz; skill hangi adımda olduğunu anlar:
 > [şu kanalların] üst %20 ve alt %20 kapaklarını karşılaştır.
 ```
 
+## On bir kurgu stili
+
+![On bir kurgu stili](assets/stiller.jpg)
+
+| Stil | Uyduğu konular |
+|---|---|
+| **Suç dosyası panosu** (`suc`) | faili meçhul, soygun, kayıp, dolandırıcılık |
+| **Şirket çöküşü** (`cokus`) | batan şirket, kapanan mağaza, biten ürün |
+| **Politik hikâye** (`siyaset`) | skandal, seçim, oylama, liderin düşüşü |
+| **Denizaltı belgeseli** (`derin`) | okyanus, deniz canlıları, derin deniz gizemi |
+| **Kabartma harita** (`kabartma`) | kuşatma, coğrafyanın belirlediği savaş, keşif, doğal afet |
+| **Bayraklı sefer** (`sefer`) | ordu seferi, göç, ticaret yolu |
+| **Gün gün cephe hattı** (`cephe`) | günü bilinen savaş, işgal, sınır değişimi |
+| **Karanlık kurmay haritası** (`kurmay`) | modern savaş, operasyon, istihbarat |
+| **Çizgi roman haritası** (`roman`) | genç izleyici, kişi odaklı tarih |
+| **Gizli dosya belgeseli** (`dosya`) | casusluk, diplomasi, gerçek belgeye dayanan olay |
+| **Harita ve arşiv belgeseli** (`arsiv`) | uzun belgesel, iki tarafın kıyası, listeli video |
+
+```text
+> Script'im hazır. Bana uygun kurgu stillerini göster.
+> Kabartma ve kurmay stilini benim konumla dene, yan yana göster.
+> Bunların hiçbiri bana uymadı. Nişimde en iyi tutan kurguyu bul ve bana uyarla.
+> [şu videonun] kurgusunu sök, temposunu benim videoma uygula.
+```
+
+Haritalar gerçek arazi yüksekliğinden çizilir, dünyanın her yerinde çalışır ve eski yılların sınırlarını açabilir. Gemiler denizden, ordular karadan kendi yolunu bulur. Film çizilmeden önce karada giden gemi, kesilen yazı ve görünen harita kenarı otomatik aranır.
+
+**Kurgu için gerekenler:** ücretsiz [Blender](https://www.blender.org/download/) 4.2+, `ffmpeg` ve `pip install numpy pillow scipy`. Ekran kartı olmadan da çalışır ama yavaştır. Kurulumu `python scripts/kurgu/stil.py kontrol` ile denetle.
+
 ## 10 adım, 10 kapı
 
 ```mermaid
@@ -78,7 +108,7 @@ flowchart LR
 | 04 | **Konu** | Puan + 3 kapı: rakip son 60 gün, kendi kanca tekrarı, malzeme |
 | 05 | **Script** | %70 izlenme çerçevesi, her rakam kaynaklı, kelime sayısı hedefte |
 | 06 | **Ses** | Kelime zamanlı ses, telaffuz listesi temiz |
-| 07 | **Kurgu** | AI görsel yok, lisanslar kayıtlı, önizleme onaylı |
+| 07 | **Kurgu** | Stil kendi konunla gösterilip seçtirildi, denetim temiz, AI görsel yok, önizleme onaylı |
 | 08 | **Denetim** | Whisper ↔ script ≥ %95, kare sayfası temiz, −14 LUFS |
 | 09 | **Kapak** | Üst/alt %20 kıyası yapıldı, başlık ≠ kapak yazısı |
 | 10 | **Veri** | Kat tablosu güncel, neden-sonuç dürüstçe yazıldı |
@@ -87,7 +117,7 @@ Her adımın ayrıntısı: [`skills/faceless-youtube/references/`](skills/facele
 
 ## Betikler
 
-Yalnız standart kütüphane (+ kapak ve kare sayfası için Pillow). Hepsi `skills/faceless-youtube/scripts/` altında.
+Veri betikleri yalnız standart kütüphane kullanır (+ kapak ve kare sayfası için Pillow). Hepsi `skills/faceless-youtube/scripts/` altında.
 
 | Betik | Ne yapar | Kota |
 |---|---|---|
@@ -98,6 +128,10 @@ Yalnız standart kütüphane (+ kapak ve kare sayfası için Pillow). Hepsi `ski
 | `yorumlar.py <video>` | En alakalı yorumlar (soru ve eksik konu madenciliği) | düşük |
 | `kapak_izgara.py @k1 @k2 ...` | Her kanalın en çok/en az izlenen %20 kapaklarından iki ızgara | düşük |
 | `kare_sayfasi.py video.mp4` | Sahne değişimlerinden tek sayfalık kare ızgarası + ortalama sahne süresi | – |
+| `kurgu/stil.py galeri / dene / denetle / film` | Stilleri gösterir, konunla dener, hataları bulur, filmi çizer | – |
+| `stil_sok.py bul "<niş>"` | Nişte en iyi tutan referans videolar | 200 / terim |
+| `stil_sok.py sok <bağlantı>` | Referansın temposu, geçişleri, hareketi, renkleri + stil kartı | – |
+| `stil_sok.py kiyas <klasör> bizim.mp4` | Senin kurgun referansın temposunu tutuyor mu | – |
 | `metin_kiyas.py script.txt transkript.txt` | Atlanan / değişen / tekrar eden satırlar ve benzerlik yüzdesi | – |
 
 YouTube Data API günlük 10.000 birim verir; arama 100 birimdir.

@@ -3,6 +3,10 @@ __pycache__/
 .env
 *.mp4
 *.mp3
+!skills/faceless-youtube/stiller/planlar/*.mp3
 *.wav
 kapaklar/
 rakip/
+*_is/
+stil_galerisi.html
+*_stiller.jpg

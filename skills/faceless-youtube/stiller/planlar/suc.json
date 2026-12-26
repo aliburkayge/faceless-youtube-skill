@@ -1,0 +1,180 @@
+{
+ "stil": "suc",
+ "fps": 24,
+ "sahneler": [
+  {
+   "tur": "pano",
+   "sure": 10.5,
+   "kartlar": [
+    {
+     "dosya": "cooper_bilet.jpg",
+     "belge": true,
+     "yer": [
+      -5,
+      1.6
+     ],
+     "en": 4.0
+    },
+    {
+     "dosya": "cooper_cizim.jpg",
+     "yer": [
+      0,
+      0
+     ],
+     "en": 2.5,
+     "yazi": "Dan Cooper",
+     "t0": 2.4
+    },
+    {
+     "yazi": "24 Kasım 1971\nPortland - Seattle",
+     "yer": [
+      -4.7,
+      -1.9
+     ]
+    },
+    {
+     "dosya": "cooper_ucak.jpg",
+     "yer": [
+      4.7,
+      -2.6
+     ],
+     "en": 3.5,
+     "yazi": "Uçuş 305",
+     "t0": 5.2
+    },
+    {
+     "yazi": "200.000 dolar\n4 paraşüt",
+     "yer": [
+      4.4,
+      0.15
+     ],
+     "t0": 5.9
+    },
+    {
+     "dosya": "cooper_para.jpg",
+     "yer": [
+      4.6,
+      2.9
+     ],
+     "en": 3.1,
+     "yazi": "Nehirde, 1980",
+     "t0": 6.6
+    }
+   ],
+   "ipler": [
+    {
+     "a": 0,
+     "b": 1,
+     "t0": 2.6,
+     "t1": 3.6
+    },
+    {
+     "a": 1,
+     "b": 3,
+     "t0": 5.4
+    },
+    {
+     "a": 1,
+     "b": 4,
+     "t0": 6.0
+    },
+    {
+     "a": 1,
+     "b": 5,
+     "t0": 6.7
+    }
+   ],
+   "daireler": [
+    {
+     "kart": 0,
+     "nokta": [
+      0.175,
+      0.165
+     ],
+     "r": 0.17,
+     "yatay": 3.6,
+     "t": 1.1
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "kart": 0,
+     "nokta": [
+      0.55,
+      0.5
+     ],
+     "en": 5.4,
+     "yon": -10,
+     "egim": 26
+    },
+    {
+     "t": 2,
+     "kart": 0,
+     "nokta": [
+      0.33,
+      0.36
+     ],
+     "en": 3.9,
+     "yon": -7,
+     "egim": 22
+    },
+    {
+     "t": 3.8,
+     "kart": 1,
+     "nokta": [
+      0.5,
+      0.42
+     ],
+     "en": 4.6,
+     "yon": 3,
+     "egim": 14
+    },
+    {
+     "t": 5,
+     "kart": 1,
+     "nokta": [
+      0.5,
+      0.42
+     ],
+     "en": 4.4,
+     "yon": 4,
+     "egim": 14
+    },
+    {
+     "t": 8,
+     "yer": [
+      -0.1,
+      0.1
+     ],
+     "en": 17.5,
+     "egim": 12,
+     "yon": 2
+    },
+    {
+     "t": 10.5,
+     "yer": [
+      -0.1,
+      0.1
+     ],
+     "en": 16.6,
+     "egim": 10,
+     "yon": 0
+    }
+   ],
+   "yazilar": [
+    {
+     "t0": 0.4,
+     "t1": 2.4,
+     "alt": "Bileti bu isimle aldı"
+    },
+    {
+     "t0": 8,
+     "t1": 10.3,
+     "ust": "Kim olduğu bilinmiyor",
+     "alt": "FBI dosyayı 2016'da askıya aldı"
+    }
+   ]
+  }
+ ]
+}

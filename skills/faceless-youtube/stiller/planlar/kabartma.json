@@ -1,0 +1,134 @@
+{
+ "stil": "kabartma",
+ "fps": 24,
+ "sahneler": [
+  {
+   "tur": "harita",
+   "sure": 12,
+   "kutu": [
+    25.65,
+    39.78,
+    27.05,
+    40.6
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "yer": [
+      40.13,
+      26.33
+     ],
+     "km": 100,
+     "egim": 22,
+     "yon": 0
+    },
+    {
+     "t": 5,
+     "yer": [
+      40.07,
+      26.25
+     ],
+     "km": 50,
+     "egim": 42,
+     "yon": -8
+    },
+    {
+     "t": 12,
+     "yer": [
+      40.08,
+      26.29
+     ],
+     "km": 40,
+     "egim": 48,
+     "yon": 12
+    }
+   ],
+   "etiketler": [
+    {
+     "yazi": "Çanakkale",
+     "yer": [
+      40.146,
+      26.403
+     ],
+     "t0": 1
+    },
+    {
+     "yazi": "Seddülbahir",
+     "yer": [
+      40.045,
+      26.189
+     ],
+     "t0": 1.5,
+     "t1": 8
+    },
+    {
+     "yazi": "EGE DENİZİ",
+     "yer": [
+      40.0,
+      25.98
+     ],
+     "tur": "deniz",
+     "t1": 2.0,
+     "boy": 0.7
+    }
+   ],
+   "birlikler": [
+    {
+     "tip": "gemi",
+     "ad": "donanma",
+     "renk": "#2f5f9e",
+     "yol": [
+      [
+       39.96,
+       26.02
+      ],
+      [
+       40.02,
+       26.17
+      ],
+      [
+       40.085,
+       26.3
+      ]
+     ],
+     "t0": 0.5,
+     "t1": 10,
+     "sayi": 3
+    }
+   ],
+   "olaylar": [
+    {
+     "tip": "halka",
+     "yer": [
+      40.06,
+      26.3
+     ],
+     "t": 7,
+     "km": 4
+    },
+    {
+     "tip": "duman",
+     "yer": [
+      40.05,
+      26.27
+     ],
+     "t": 9.6
+    }
+   ],
+   "yazilar": [
+    {
+     "t0": 2.1,
+     "t1": 5.5,
+     "ust": "18 Mart 1915",
+     "alt": "Donanma boğaza giriyor"
+    },
+    {
+     "t0": 7,
+     "t1": 11.7,
+     "ust": "Mayın hattı",
+     "alt": "Gemiler bilmeden üstüne gidiyor"
+    }
+   ]
+  }
+ ]
+}

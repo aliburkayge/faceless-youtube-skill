@@ -23,7 +23,10 @@
 - Telaffuz listesi:
 
 ## gorsel
-- Stil:
+- Stil (stil.py adı ya da stil kartı yolu):
+- Ton ayarı / vurgu rengi / yazı tipi:
+- Yazılan özel sahneler:
+- Son iki videonun girişi (tekrar etmemek için):
 - Yasaklar:
 
 ## kapak_baslik

@@ -1,0 +1,209 @@
+{
+ "stil": "dosya",
+ "fps": 24,
+ "sahneler": [
+  {
+   "tur": "masa",
+   "sure": 5,
+   "belgeler": [
+    {
+     "dosya": "telgraf.jpg",
+     "en": 6
+    },
+    {
+     "dosya": "zimmermann.jpg",
+     "en": 3.2,
+     "yer": [
+      5.4,
+      1.5
+     ],
+     "don": -6,
+     "foto": true
+    }
+   ],
+   "vurgular": [
+    {
+     "kutu": [
+      0.12,
+      0.415,
+      0.6,
+      0.452
+     ],
+     "t": 2,
+     "fis": "Şifreli"
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "nokta": [
+      0.6,
+      0.45
+     ],
+     "en": 12
+    },
+    {
+     "t": 5,
+     "nokta": [
+      0.45,
+      0.45
+     ],
+     "en": 6.5
+    }
+   ],
+   "yazilar": [
+    {
+     "t0": 0.4,
+     "t1": 4.7,
+     "ust": "Ocak 1917",
+     "alt": "Bu telgraf bir savaşı değiştirecek"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "sure": 11,
+   "kutu": [
+    -125,
+    8,
+    42,
+    66
+   ],
+   "sinir_yili": 1914,
+   "kamera": [
+    {
+     "t": 0,
+     "yer": [
+      50,
+      6
+     ],
+     "km": 5200,
+     "egim": 26,
+     "yon": 0
+    },
+    {
+     "t": 4.5,
+     "yer": [
+      40,
+      -45
+     ],
+     "km": 11500,
+     "egim": 20,
+     "yon": 4
+    },
+    {
+     "t": 11,
+     "yer": [
+      28,
+      -100
+     ],
+     "km": 4600,
+     "egim": 34,
+     "yon": -6
+    }
+   ],
+   "bolgeler": [
+    {
+     "ad": "Almanya",
+     "renk": "#3b5f7a",
+     "t0": 0.6
+    },
+    {
+     "ad": "Meksika",
+     "renk": "#5a7a4a",
+     "t0": 5.5
+    },
+    {
+     "ad": "Teksas",
+     "duzey": 1,
+     "renk": "#a3281e",
+     "t0": 7
+    }
+   ],
+   "etiketler": [
+    {
+     "yazi": "Berlin",
+     "yer": [
+      52.52,
+      13.4
+     ],
+     "t0": 1,
+     "t1": 6,
+     "renk": "#3b5f7a"
+    },
+    {
+     "yazi": "Washington",
+     "yer": [
+      38.9,
+      -77.04
+     ],
+     "t0": 3.5,
+     "t1": 8.5
+    },
+    {
+     "yazi": "Meksiko",
+     "yer": [
+      19.43,
+      -99.13
+     ],
+     "t0": 6.5
+    },
+    {
+     "yazi": "TEKSAS",
+     "yer": [
+      31.3,
+      -99.5
+     ],
+     "t0": 8
+    }
+   ],
+   "yollar": [
+    {
+     "noktalar": [
+      [
+       52.52,
+       13.4
+      ],
+      [
+       38.9,
+       -77.04
+      ]
+     ],
+     "t0": 1.6,
+     "t1": 4,
+     "renk": "#b3261e"
+    },
+    {
+     "noktalar": [
+      [
+       38.9,
+       -77.04
+      ],
+      [
+       19.43,
+       -99.13
+      ]
+     ],
+     "t0": 4.6,
+     "t1": 6.5,
+     "renk": "#b3261e",
+     "ok": true
+    }
+   ],
+   "yazilar": [
+    {
+     "t0": 1,
+     "t1": 5,
+     "ust": "16 Ocak 1917",
+     "alt": "Berlin gizli bir telgraf yolluyor"
+    },
+    {
+     "t0": 7.4,
+     "t1": 10.7,
+     "alt": "Teklif: Teksas geri verilecek"
+    }
+   ],
+   "gecis": "savur"
+  }
+ ]
+}

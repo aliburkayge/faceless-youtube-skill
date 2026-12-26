@@ -1,0 +1,205 @@
+{
+ "stil": "arsiv",
+ "fps": 24,
+ "sahneler": [
+  {
+   "tur": "harita",
+   "sure": 9,
+   "kutu": [
+    4.5,
+    46.8,
+    16.5,
+    55.4
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "yer": [
+      51.1,
+      10.2
+     ],
+     "km": 1050,
+     "egim": 14,
+     "yon": 0
+    },
+    {
+     "t": 9,
+     "yer": [
+      51.5,
+      10.6
+     ],
+     "km": 860,
+     "egim": 26,
+     "yon": -5
+    }
+   ],
+   "bolgeler": [
+    {
+     "ad": "Bayern",
+     "ekle": [
+      "Baden-Württemberg",
+      "Hessen",
+      "Niedersachsen",
+      "Nordrhein-Westfalen",
+      "Rheinland-Pfalz",
+      "Saarland",
+      "Schleswig-Holstein",
+      "Hamburg",
+      "Bremen"
+     ],
+     "duzey": 1,
+     "renk": "#2f5b8f",
+     "t0": 1
+    },
+    {
+     "ad": "Brandenburg",
+     "ekle": [
+      "Mecklenburg-Vorpommern",
+      "Sachsen",
+      "Sachsen-Anhalt",
+      "Thüringen",
+      "Berlin"
+     ],
+     "duzey": 1,
+     "renk": "#b03a2e",
+     "t0": 2.4
+    }
+   ],
+   "etiketler": [
+    {
+     "yazi": "Bonn",
+     "yer": [
+      50.73,
+      7.1
+     ],
+     "t0": 1.8
+    },
+    {
+     "yazi": "Berlin",
+     "yer": [
+      52.52,
+      13.4
+     ],
+     "t0": 3.2
+    },
+    {
+     "yazi": "Leipzig",
+     "yer": [
+      51.34,
+      12.37
+     ],
+     "t0": 5
+    },
+    {
+     "yazi": "Hamburg",
+     "yer": [
+      53.55,
+      9.99
+     ],
+     "t0": 5.8
+    }
+   ],
+   "yollar": [
+    {
+     "noktalar": [
+      [
+       52.52,
+       13.4
+      ],
+      [
+       51.34,
+       12.37
+      ],
+      [
+       50.98,
+       11.03
+      ]
+     ],
+     "t0": 5,
+     "t1": 7.5,
+     "renk": "#fff0cf"
+    }
+   ],
+   "yazilar": [
+    {
+     "t0": 1,
+     "t1": 4.6,
+     "ust": "1949",
+     "alt": "Aynı ülke, iki ayrı sistem"
+    }
+   ]
+  },
+  {
+   "tur": "tablo",
+   "sure": 5,
+   "gecis": "savur",
+   "sutun": 3,
+   "kartlar": [
+    {
+     "foto": "../kabartma.jpg",
+     "ad": "Kabartma"
+    },
+    {
+     "foto": "../sefer.jpg",
+     "ad": "Sefer"
+    },
+    {
+     "foto": "../cephe.jpg",
+     "ad": "Cephe"
+    },
+    {
+     "foto": "../kurmay.jpg",
+     "ad": "Kurmay"
+    },
+    {
+     "foto": "../roman.jpg",
+     "ad": "Çizgi roman"
+    },
+    {
+     "foto": "../dosya.jpg",
+     "ad": "Gizli dosya"
+    }
+   ],
+   "tikler": [
+    {
+     "kart": 0,
+     "t": 1.4
+    },
+    {
+     "kart": 1,
+     "t": 1.9
+    },
+    {
+     "kart": 2,
+     "t": 2.4
+    },
+    {
+     "kart": 3,
+     "t": 2.9
+    },
+    {
+     "kart": 4,
+     "t": 3.4
+    },
+    {
+     "kart": 5,
+     "t": 3.9
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "kart": 0
+    },
+    {
+     "t": 3,
+     "genis": true
+    },
+    {
+     "t": 5,
+     "genis": true
+    }
+   ]
+  }
+ ]
+}

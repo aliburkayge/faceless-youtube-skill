@@ -20,7 +20,7 @@ def api(endpoint, **params):
             return json.load(r)
     except urllib.error.HTTPError as e:
         body = e.read().decode("utf-8", "ignore")
-        if "quotaExceeded" in body:
+        if "quotaExceeded" in body or (e.code == 429 and "Quota exceeded" in body):
             sys.exit("Günlük API kotası doldu (Pasifik gece yarısı sıfırlanır).")
         sys.exit(f"API hatası {e.code}: {body[:300]}")
 
