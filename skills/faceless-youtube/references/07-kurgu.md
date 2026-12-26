@@ -5,6 +5,17 @@
 - Kaynaklar: serbest lisanslı arşiv (Wikimedia Commons, kamu arşivleri), kendi 3D sahnen (Blender + ücretsiz CC modeller), kodla çizilmiş harita, grafik, zaman çizelgesi.
 - Haber sitelerinin telifli fotoğrafı ve başkasının videosu kullanılmaz. Her görselin kaynağı, yazarı ve lisansı `kaynaklar.csv`'ye yazılır; gerekiyorsa açıklamaya künye girilir.
 
+## Lisans kontrolü (indirmeden önce)
+| Lisans | Ne yapılır |
+|---|---|
+| Public domain, CC0 | kullan |
+| CC BY | kullan, yazarı açıklamaya yaz |
+| CC BY-SA | yazarı yaz, aynı lisansla paylaşma şartını kullanıcıya söyle |
+| NC (ticari olmayan) ya da ND | para kazanan kanalda kullanma |
+| Lisans yazmıyor | kullanma |
+
+Konuya göre bak: Wikimedia Commons, Library of Congress, NASA, Europeana; bugünün görüntüsü için Pexels. Olayın eski olması görüntüyü serbest yapmaz: film kareleri ve yeni fotoğraflar telifli kalır.
+
 ## Kurgu akışı
 1. **Stil seçtir:** `07a-stil.md`. Galeriyi göster, kullanıcının konusunu iki ya da üç stilde dene, birini seçtir. Hiçbiri uymazsa nişte tutan formatı bul, sök, uyarla.
 2. **Planı yaz:** `07b-plan.md`. Kelime zamanlarına göre hangi saniyede hangi görsel, harita ne zaman açılır, yazı ne zaman çıkar.

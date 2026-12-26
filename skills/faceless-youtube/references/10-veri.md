@@ -11,6 +11,14 @@ Video yayına girince bir sonraki kararın kanıtı olur.
 - İlk 30 sn'de sert düşüş = giriş, kapağın sözünü tutmamış.
 - Ortada ani düşüş = o saniyede konu habersizce değişmiş ya da uzun açıklama girmiş. O saniyeyi izle, sebebi kanal kartına yaz.
 
+## Video tutmadı: nerede takıldı?
+Kullanıcıdan Studio'daki üç sayıyı iste ve **kanalın kendi ortalamasıyla** kıyasla:
+1. **Gösterim düşük** → konu ya da kanalın ne anlattığı belirsiz. 4. adıma dön.
+2. **Gösterim var, tıklama düşük** → kapak ve başlık. 9. adıma dön, videoya dokunma.
+3. **Tıklama var, izlenme yüzdesi düşük** → giriş kapağın sözünü tutmuyor. 5. adıma dön.
+
+**Kanal kapatılsın mı?** En az 10 video ve her birinde bir düzeltme yapılmadan önerme. Gösterim hâlâ artmıyorsa önce konu yönü değişir. Dil ya da kitle bütünüyle değişecekse yeni kanal mantıklıdır.
+
 ## Dürüstlük
 Tahmini sonradan esnetme. Gerçek örnek: bir videodan önce "dünyanın en ünlüsü, kesin tutar" denip, video batınca "zaten burada tanınmıyordu" dendi. İkisi aynı anda doğru olamaz. Kural yanlışsa atılır.
 
