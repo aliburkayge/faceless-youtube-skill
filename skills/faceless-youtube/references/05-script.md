@@ -27,7 +27,7 @@ Hedef dil kullanıcının dilinden farklıysa metin **çevrilmez**, aynı doğru
 - Bitince metni o ülkeden biri gibi yeniden oku, yabancı duran cümleleri işaretle ve düzelt.
 
 ## Reklam uygunluğu
-Script, başlık ve kapak yazısı YouTube reklamveren kurallarına göre taranır: https://support.google.com/youtube/answer/6162278. Yasaklı kelime listesi yoktur, **nasıl anlatıldığı** önemlidir.
+Script, başlık ve kapak yazısı YouTube reklamveren kurallarına göre taranır: https://support.google.com/youtube/answer/6162278. Taramadan önce sayfayı aç, kurallar değişir; açamadıysan bunu söyle. Yasaklı kelime listesi yoktur, **nasıl anlatıldığı** önemlidir.
 - Ölüm, şiddet, suç: haber diliyle, ayrıntısız, bağlamıyla. Yaralanma ve can çekişme tasviri sınırlı reklama düşürebilir.
 - Başlık, kapak ve ilk saniyelerde kan, ceset, ağır söz yok.
 - Riskli cümleleri kullanıcıya tablo halinde göster: cümle · risk · önerilen hali. Kesin sonuç vaat etme, kararı YouTube verir.
@@ -35,6 +35,7 @@ Script, başlık ve kapak yazısı YouTube reklamveren kurallarına göre taran�
 ## TTS'e uygun yazım
 - Kısaltmaları okunduğu gibi yaz (TTS harf harf ya da yanlış okuyabilir).
 - Yabancı özel isimlerin okunuşunu kontrol et; gerekirse fonetik yaz.
+- Seslendirme metninde sayıları **yazıyla** ver ("882 feet" → "eight hundred and eighty-two feet"). Gerçek örnek: klon ses "882"yi bozuk okudu, yazıyla verilince düzeldi. Ekrandaki yazıda rakam kalır.
 - Uzun iç içe cümle yok; bir cümle bir bilgi.
 
 ## Kapı
