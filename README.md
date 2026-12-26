@@ -36,15 +36,23 @@ Sonra yazman yeterli:
 ```
 
 <details>
-<summary><b>YouTube API anahtarı, Blender ve elle kurulum</b></summary>
+<summary><b>API anahtarları, Blender ve elle kurulum</b></summary>
 
 <br>
 
-**YouTube API anahtarı** (ölçüm betikleri için): Google Cloud Console'da YouTube Data API v3'ü etkinleştir, API anahtarı oluştur, sonra:
+**1. YouTube API anahtarı** (ücretsiz, niş ve rakip verisi için): [Google Cloud Console](https://console.cloud.google.com)'da yeni proje aç, YouTube Data API v3'ü etkinleştir, Kimlik bilgileri sayfasında API anahtarı oluştur, sonra:
 
 ```powershell
 setx YOUTUBE_API_KEY "anahtarın"
 ```
+
+**2. AI33 API anahtarı** (seslendirme için): [ai33.pro](https://ai33.pro) hesabında kredi al, API key bölümünden anahtarını kopyala, sonra:
+
+```powershell
+setx AI33_API_KEY "anahtarın"
+```
+
+Claude Code'u kapatıp yeniden aç. Takılırsan `anahtarlarımı kuralım` yaz, Claude adım adım götürür.
 
 Anahtarı asla bir dosyaya, repoya ya da sohbete yazma.
 

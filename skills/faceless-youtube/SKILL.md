@@ -20,6 +20,7 @@ Bu skill, ayda onlarca uzun video çıkaran gerçek bir yüzsüz kanal ağının
 
 | # | Adım | Dosya | Kapı |
 |---|---|---|---|
+| 0 | Kurulum (ilk kullanım) | `references/00-kurulum.md` | `scripts/anahtar.py`: YouTube TAMAM; ses adımından önce AI33 TAMAM |
 | 1 | Pazar | `references/01-pazar.md` | Hedef ülke ve dil seçildi, TV'nin domine ettiği konu değil |
 | 2 | Nişi bul ve ölç | `references/02-nis.md` | Niş Claude tarafından keşif tablosuyla seçildi; medyan, 100K+ ve küçük kanal payı eşiği geçti |
 | 3 | Rakibi sök | `references/03-rakip.md` | En az 5 outlier video transkript + kare sayfasıyla analiz edildi |
@@ -39,6 +40,7 @@ Hepsi Python 3.10+. Veri betikleri yalnız standart kütüphane ister; kurgu bet
 
 | Betik | Ne yapar |
 |---|---|
+| `scripts/anahtar.py` | YouTube ve AI33 anahtarları takılı ve çalışıyor mu (anahtarı göstermez) |
 | `scripts/nis_kesfet.py --terimler t.txt --dil xx` | Claude'un ürettiği 25–40 aday terimi tarar, nişleri talep + yeni gelen kazanabiliyor mu ölçüsüyle puanlar |
 | `scripts/nis_olc.py "<arama>"` | Son 12 ayın uzun videoları: medyan, 100K+ sayısı, en güçlü kanallar |
 | `scripts/yeni_kanallar.py "<arama>" ...` | Yakın zamanda açılıp az videoyla yüksek ortalamaya ulaşan kanallar |

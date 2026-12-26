@@ -19,10 +19,22 @@ def ytdlp():
     return [sys.executable, "-m", "yt_dlp"] if importlib.util.find_spec("yt_dlp") else None
 
 
+def ortam(ad):
+    """Ortam değişkeni; Windows'ta setx ile yeni eklenmişse açık oturum görmez, kullanıcı ayarından okunur."""
+    if os.environ.get(ad) or os.name != "nt":
+        return os.environ.get(ad, "").strip()
+    import winreg
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as k:
+            return str(winreg.QueryValueEx(k, ad)[0]).strip()
+    except OSError:
+        return ""
+
+
 def key():
-    k = os.environ.get("YOUTUBE_API_KEY")
+    k = ortam("YOUTUBE_API_KEY")
     if not k:
-        sys.exit("YOUTUBE_API_KEY ortam değişkeni yok. Google Cloud > YouTube Data API v3 > API anahtarı.")
+        sys.exit("YOUTUBE_API_KEY ortam değişkeni yok. Adımlar: references/00-kurulum.md")
     return k
 
 
