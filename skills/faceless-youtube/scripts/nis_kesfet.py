@@ -11,8 +11,9 @@ terimler.txt: her satır "niş adı | arama terimi" (niş adı aynı olan teriml
   100K+      : 100 bin üstü video sayısı
   küçük pay  : 100K+ videoların kaçı 100 binden az aboneli kanallarda (bağımsız/yeni gelen kazanabiliyor mu)
   yeni kanal : ≤ --yas günlük, ≥ --min-video uzun videolu, ortalaması ≥ --min-ort olan kanal sayısı
-Kota: terim başına 100 birim (arama) + birkaç birim. Günlük 10.000 birim ≈ 90 terim."""
-import argparse, datetime as dt, json, math, os, sys
+Kota: terim başına 1 arama isteği (günde 100 istek) + birkaç birim. Arama kotası dolarsa bütün terimler
+yt-dlp ile baştan aranır; böylece tablodaki her niş aynı yöntemle ölçülür."""
+import argparse, concurrent.futures as cf, datetime as dt, json, math, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import _yt
 
@@ -41,7 +42,6 @@ if not pairs:
     sys.exit("Terim yok. Claude'dan hedef dilde 20-40 aday terim üretmesini iste, dosyaya yaz.")
 
 now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
-after = (now - dt.timedelta(days=a.gun)).strftime("%Y-%m-%dT%H:%M:%SZ")
 kanal_cache, yeni_cache = {}, {}
 
 
@@ -67,23 +67,37 @@ def yeni_mi(cid, c):
     return sonuc
 
 
-sonuclar = []
-for i, (nis, terim) in enumerate(pairs, 1):
-    q = dict(part="id", q=terim, type="video", order="viewCount", videoDuration="long",
-             publishedAfter=after, maxResults=50)
-    if a.dil: q["relevanceLanguage"] = a.dil
-    if a.bolge: q["regionCode"] = a.bolge
-    ids = [it["id"]["videoId"] for it in _yt.api("search", **q).get("items", [])]
-    vids = _yt.videos(ids)
+def ara(terim):
+    return _yt.ara(terim, a.gun, a.dil, a.bolge, "long")
+
+
+BULUNAN = {}
+for _, terim in pairs:
+    BULUNAN[terim] = ara(terim)
+    if _yt.YEDEK:                                            # yöntem karışmasın: hepsi yedek yoldan, dörder dörder
+        with cf.ThreadPoolExecutor(4) as e:
+            T = list(dict.fromkeys(t for _, t in pairs))
+            BULUNAN = dict(zip(T, e.map(ara, T)))
+        break
+
+def olc(p):
+    nis, terim = p
+    vids = _yt.dilde(_yt.videos(BULUNAN[terim]), a.dil)
     chs = kanal_bilgi({v["kanal_id"] for v in vids})
     big = [v for v in vids if v["izlenme"] >= 100_000]
     kucuk = [v for v in big if chs.get(v["kanal_id"], {}).get("abone", 0) < 100_000]
-    yeniler = {cid: y for cid in chs if (y := yeni_mi(cid, chs[cid]))}
-    sonuclar.append({"nis": nis, "terim": terim, "video": len(vids),
-                     "medyan": int(_yt.median([v["izlenme"] for v in vids])),
-                     "100K+": len(big), "kucuk_pay": round(len(kucuk) / len(big), 2) if big else 0,
-                     "yeni_kanal": len(yeniler), "yeniler": list(yeniler.values())})
-    print(f"[{i}/{len(pairs)}] {terim}: medyan {sonuclar[-1]['medyan']:,} · 100K+ {len(big)} · yeni {len(yeniler)}", file=sys.stderr)
+    yeniler = [y for cid in chs if (y := yeni_mi(cid, chs[cid]))]
+    return {"nis": nis, "terim": terim, "video": len(vids),
+            "medyan": int(_yt.median([v["izlenme"] for v in vids])),
+            "100K+": len(big), "kucuk_pay": round(len(kucuk) / len(big), 2) if big else 0,
+            "yeni_kanal": len(yeniler), "yeniler": yeniler}
+
+
+sonuclar = []
+with cf.ThreadPoolExecutor(8) as e:
+    for i, s in enumerate(e.map(olc, pairs), 1):
+        sonuclar.append(s)
+        print(f"[{i}/{len(pairs)}] {s['terim']}: medyan {s['medyan']:,} · 100K+ {s['100K+']} · yeni {s['yeni_kanal']}", file=sys.stderr, flush=True)
 
 # niş bazında topla
 nisler = {}
@@ -108,6 +122,7 @@ for n in nisler.values():
 rows.sort(key=lambda r: -r["puan"])
 print(f"\nNiş keşfi · son {a.gun} gün · 20 dk+ · {len(pairs)} terim · {len(rows)} niş\n")
 _yt.table(rows, ["puan", "niş", "terim", "medyan", "100K+", "küçük pay", "yeni kanal", "örnek yeni kanal"])
+if _yt.YEDEK: print("\nArama yolu: yt-dlp (API arama kotası dolu). API ile yapılmış eski bir tabloyla kıyaslama.")
 print("\npuan = %40 talep (medyan, log) + %30 küçük kanal payı + %30 yeni kanal sayısı (10'da tavan).")
 print("Sonraki adım: ilk 3 nişi nis_olc.py ile 12 ayda ölç, yeni kanallarını kanal_kat.py ile incele.")
 if a.json:

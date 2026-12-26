@@ -19,15 +19,8 @@ def bul(terimler, dil, ay, son):
     basla = (datetime.date.today() - datetime.timedelta(days=30 * ay)).isoformat() + "T00:00:00Z"
     ids = []
     for t in terimler:
-        try:
-            for sure in ("medium", "long"):
-                r = _yt.api("search", part="id", q=t, type="video", order="viewCount", publishedAfter=basla, relevanceLanguage=dil, videoDuration=sure, maxResults=25)
-                ids += [i["id"]["videoId"] for i in r.get("items", [])]
-        except SystemExit as e:                                  # arama kotası günde 100 istek: bitince yt-dlp araması
-            if "ota" not in str(e) or not shutil.which("yt-dlp"):
-                raise
-            print("not: API arama kotası dolu, yt-dlp araması kullanıldı")
-            ids += subprocess.run(["yt-dlp", "--flat-playlist", "--print", "id", f"ytsearch60:{t}"], capture_output=True, text=True).stdout.split()
+        for sure in ("medium", "long"):
+            ids += _yt.ara(t, 30 * ay, dil, None, sure, 25)
     V = [v for v in _yt.videos(dict.fromkeys(ids)) if v["sure_sn"] >= 240 and v["tarih"] >= basla[:10]]
     V.sort(key=lambda v: -v["izlenme"])
     en_iyi = {}
@@ -51,13 +44,14 @@ def bul(terimler, dil, ay, son):
 
 
 def indir(u, klasor, dk):
-    if not shutil.which("yt-dlp"):
+    import _yt
+    if not _yt.ytdlp():
         raise SystemExit("yt-dlp yok: pip install yt-dlp")
     os.makedirs(klasor, exist_ok=True)
     c = os.path.join(klasor, "video.mp4")
     if not os.path.exists(c):
         ek = ["--js-runtimes", "node"] if shutil.which("node") and not shutil.which("deno") else []
-        k = ["yt-dlp", "-q", "--no-warnings", "--no-playlist", *ek, "-f", "bv*[height<=480][ext=mp4]+ba[ext=m4a]/b[height<=480]/b", "--merge-output-format", "mp4", "-o", c]
+        k = [*_yt.ytdlp(), "-q", "--no-warnings", "--no-playlist", *ek, "-f", "bv*[height<=480][ext=mp4]+ba[ext=m4a]/b[height<=480]/b", "--merge-output-format", "mp4", "-o", c]
         # videonun tamamı parça parça çok daha hızlı iner; yalnız başını kesmek YouTube'da sık sık düşüyor
         if subprocess.run([*k, "-N", "4", "--http-chunk-size", "8M", "--", u]).returncode:
             subprocess.run([*k, "--download-sections", f"*0-{dk * 60}", "--", u], check=True)

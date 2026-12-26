@@ -16,7 +16,7 @@ Notlar:
 - **Neden yeni kanal?** 10 yıllık kanalın başarısı bir şey söylemez. 3 aylık kanalın 5 videoda bu seviyeye çıkması = talep var ve yeni gelen de yakalayabiliyor.
 - **Shorts'u ayır.** Uzun video yapacaksan Shorts izlenmesi bilgi değildir (betikler 3 dk altını atar).
 - **Patlama skoru** = en çok izlenen video ÷ medyan (`yeni_kanallar.py`). Çok yüksekse (≥ 20) tek video piyango çekmiş olabilir; çoğu videosu iyi giden kanal daha güvenilir kanıttır.
-- Kota: terim başına ~100 birim; günlük 10.000 birimle ~90 terim. Kullanıcı belirli bir niş getirirse yalnız o nişin terimleriyle aynı akışı uygula.
+- Kota: terim başına 1 arama; YouTube günde 100 arama verir. Dolarsa betik aramayı yt-dlp ile sürdürür, kullanıcıya bekle deme. yt-dlp yoksa `pip install yt-dlp` iste. Kullanıcı belirli bir niş getirirse yalnız o nişin terimleriyle aynı akışı uygula.
 
 ## B. Nişi ölç
 `python scripts/nis_olc.py "<ana terim>" --ay 12`

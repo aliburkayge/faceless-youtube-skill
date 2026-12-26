@@ -1,6 +1,6 @@
 """Yakın zamanda açılıp az videoyla yüksek ortalamaya ulaşan kanalları bul.
 Kullanım: python yeni_kanallar.py "<terim 1>" "<terim 2>" --gun 30 --yas 90 --min-ort 3500
-Kota: terim başına 100 birim."""
+Kota: terim başına 1 arama (günde 100 istek). Dolarsa yt-dlp ile aranır."""
 import argparse, datetime as dt, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 import _yt
@@ -16,13 +16,9 @@ p.add_argument("--dil", default=None)
 a = p.parse_args()
 
 now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
-after = (now - dt.timedelta(days=a.gun)).strftime("%Y-%m-%dT%H:%M:%SZ")
 kanal_ids = set()
 for t in a.terimler:
-    q = dict(part="snippet", q=t, type="video", order="viewCount", publishedAfter=after, maxResults=50)
-    if a.dil: q["relevanceLanguage"] = a.dil
-    for it in _yt.api("search", **q).get("items", []):
-        kanal_ids.add(it["snippet"]["channelId"])
+    kanal_ids |= {v["kanal_id"] for v in _yt.dilde(_yt.videos(_yt.ara(t, a.gun, a.dil)), a.dil)}
 
 chs = _yt.channels(kanal_ids)
 rows = []

@@ -33,7 +33,9 @@ Bu skill, ayda onlarca uzun video çıkaran gerçek bir yüzsüz kanal ağının
 
 ## Betikler
 
-Hepsi Python 3.10+. Veri betikleri yalnız standart kütüphane ister; kurgu betikleri numpy, Pillow, scipy, ffmpeg ve ücretsiz Blender 4.2+ ister. YouTube betikleri `YOUTUBE_API_KEY` ortam değişkenini okur. Anahtarı asla dosyaya, koda ya da sohbete yazma.
+**Windows'ta Python:** `python` "was not found" derse ya da 49 koduyla çıkarsa komut Microsoft Store kısayoluna gidiyordur. Sırayla `py -3` ve PowerShell'de `python` dene; çalışanı bütün betiklerde kullan. **Hiçbiri yoksa Python'u sen kur**, kullanıcıya indirme sayfası gösterip bırakma: tek cümleyle ne kuracağını söyle ve `winget install -e --id Python.Python.3.12 --scope user --accept-source-agreements --accept-package-agreements` çalıştır (izin penceresini kullanıcı onaylar). Açık oturum yeni PATH'i görmez; aynı oturumda tam yolu kullan: `%LOCALAPPDATA%\Programs\Python\Python312\python.exe`. Sonra aynı Python ile `-m pip install yt-dlp numpy pillow scipy`. `winget` yoksa python.org/downloads bağlantısını ver ve kurulumda "Add python.exe to PATH" kutusunu işaretlemesini söyle. YouTube anahtarını ayrıca yoklama: betik, anahtar yoksa kendisi söyler. Betik çalışmadıysa ölçüm yapılmış gibi davranma, kullanıcıdan onay iste.
+
+Hepsi Python 3.10+. Veri betikleri yalnız standart kütüphane ister; kurgu betikleri numpy, Pillow, scipy, ffmpeg ve ücretsiz Blender 4.2+ ister. YouTube betikleri `YOUTUBE_API_KEY` ortam değişkenini okur; günlük arama kotası (100 istek) dolunca aramalar yt-dlp ile sürer (`pip install yt-dlp`). Anahtarı asla dosyaya, koda ya da sohbete yazma.
 
 | Betik | Ne yapar |
 |---|---|

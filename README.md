@@ -50,7 +50,13 @@ Anahtarı asla bir dosyaya, repoya ya da sohbete yazma.
 
 **Kurgu için:** ücretsiz [Blender](https://www.blender.org/download/) 4.2+, `ffmpeg` ve `pip install numpy pillow scipy`. Ekran kartı olmadan da çalışır ama yavaştır. Kurulumu `python scripts/kurgu/stil.py kontrol` ile denetle.
 
-**İsteğe bağlı:** `yt-dlp`, `faster-whisper`.
+**Python 3.10+** gerekir. Windows'ta yoksa Claude senden izin isteyip kendisi kurar. Elle kurmak istersen:
+
+```powershell
+winget install -e --id Python.Python.3.12 --scope user
+```
+
+**Referans video ve yedek arama için:** `pip install yt-dlp`. **İsteğe bağlı:** `faster-whisper`.
 
 **Elle kurulum:** `skills/faceless-youtube` klasörünü `~/.claude/skills/` altına kopyala.
 
@@ -160,20 +166,20 @@ Veri betikleri yalnız standart kütüphane kullanır (+ kapak ve kare sayfası 
 
 | Betik | Ne yapar | Kota |
 |---|---|---|
-| `nis_kesfet.py --terimler t.txt` | Claude'un ürettiği aday terimleri tarar; nişleri talep, küçük kanal payı ve yeni kanal sayısıyla puanlar | 100 / terim |
-| `nis_olc.py "<arama>"` | Son 12 ayın 20 dk+ videoları: medyan, 100K+ sayısı, en güçlü kanallar | ~200 |
-| `yeni_kanallar.py "<terim>" ...` | ≤ 90 günlük, 5+ uzun videoda ortalaması ≥ 3.500 olan kanallar + patlama skoru | 100 / terim |
+| `nis_kesfet.py --terimler t.txt` | Claude'un ürettiği aday terimleri tarar; nişleri talep, küçük kanal payı ve yeni kanal sayısıyla puanlar | 1 arama / terim |
+| `nis_olc.py "<arama>"` | Son 12 ayın 20 dk+ videoları: medyan, 100K+ sayısı, en güçlü kanallar | 2 arama |
+| `yeni_kanallar.py "<terim>" ...` | ≤ 90 günlük, 5+ uzun videoda ortalaması ≥ 3.500 olan kanallar + patlama skoru | 1 arama / terim |
 | `kanal_kat.py @kanal` | Son uzun videolar + **kat** (izlenme ÷ kanal medyanı) | düşük |
 | `yorumlar.py <video>` | En alakalı yorumlar (soru ve eksik konu madenciliği) | düşük |
 | `kapak_izgara.py @k1 @k2 ...` | Her kanalın en çok/en az izlenen %20 kapaklarından iki ızgara | düşük |
 | `kare_sayfasi.py video.mp4` | Sahne değişimlerinden tek sayfalık kare ızgarası + ortalama sahne süresi | – |
 | `kurgu/stil.py galeri / dene / denetle / film` | Stilleri gösterir, konunla dener, hataları bulur, filmi çizer | – |
-| `stil_sok.py bul "<niş>"` | Nişte en iyi tutan referans videolar | 200 / terim |
+| `stil_sok.py bul "<niş>"` | Nişte en iyi tutan referans videolar | 2 arama / terim |
 | `stil_sok.py sok <bağlantı>` | Referansın temposu, geçişleri, hareketi, renkleri + stil kartı | – |
 | `stil_sok.py kiyas <klasör> bizim.mp4` | Senin kurgun referansın temposunu tutuyor mu | – |
 | `metin_kiyas.py script.txt transkript.txt` | Atlanan / değişen / tekrar eden satırlar ve benzerlik yüzdesi | – |
 
-YouTube Data API günlük 10.000 birim verir; arama 100 birimdir.
+YouTube günde 100 arama isteği verir. Dolunca betikler aramayı `yt-dlp` ile sürdürür (`pip install yt-dlp`).
 
 </details>
 
